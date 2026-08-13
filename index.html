@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task Manager</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      padding: 30px;
+    }
+
+    h1 {
+      color: #2d3436;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .form-container {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #6c5ce7;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover { background: #5a4bd1; }
+
+    .task-list { list-style: none; }
+
+    .task-item {
+      background: white;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border-left: 4px solid #6c5ce7;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .high  { border-left-color: #d63031; }
+    .medium { border-left-color: #f39c12; }
+    .low { border-left-color: #00b894; }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      color: white;
+      background: #6c5ce7;
+    }
+
+    .badge.high   { background: #d63031; }
+    .badge.medium { background: #f39c12; }
+    .badge.low    { background: #00b894; }
+  </style>
+</head>
+<body>
+
+  <h1>📝 Task Manager</h1>
+
+  <div class="form-container">
+    <input type="text" placeholder="Task title" />
+    <input type="text" placeholder="Description" />
+    <select>
+      <option>Low Priority</option>
+      <option>Medium Priority</option>
+      <option>High Priority</option>
+    </select>
+    <button>Add Task</button>
+  </div>
+
+  <ul class="task-list">
+    <li class="task-item high">
+      <span>Complete Java assignment</span>
+      <span class="badge high">High</span>
+    </li>
+    <li class="task-item medium">
+      <span>Push code to GitHub</span>
+      <span class="badge medium">Medium</span>
+    </li>
+    <li class="task-item low">
+      <span>Read DSA notes</span>
+      <span class="badge low">Low</span>
+    </li>
+  </ul>
+
+</body>
+</html>
