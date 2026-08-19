@@ -84,14 +84,17 @@
   <h1>📝 Task Manager</h1>
 
   <div class="form-container">
-    <input type="text" placeholder="Task title" />
-    <input type="text" placeholder="Description" />
-    <select>
+    <input type="text" id="title" placeholder="Task title" />
+    <input type="text" id="description" placeholder="Description" />
+    <select id="priority">
       <option>Low Priority</option>
       <option>Medium Priority</option>
       <option>High Priority</option>
     </select>
-    <button>Add Task</button>
+    <button id="addBtn">Add Task</button>
+    <ul class="task-list" id="taskList">
+      <p class="empty-msg" id="emptyMsg">No tasks yet. Add one above!</p>
+    </ul>
   </div>
 
   <ul class="task-list">
@@ -108,6 +111,36 @@
       <span class="badge low">Low</span>
     </li>
   </ul>
+
+  <script>
+  const titleInput = document.getElementById('title');
+  const descInput = document.getElementById('description');
+  const prioritySelect = document.getElementById('priority');
+  const addButton = document.getElementById('addBtn');
+  const taskList = document.getElementById('taskList');
+
+  addButton.addEventListener('click', function() {
+    const title = titleInput.value.trim();
+    const priority = prioritySelect.value;
+
+    if (title === '') {
+      alert('Please enter a task title!');
+      return;
+    }
+
+    const li = document.createElement('li');
+    li.className = 'task-item ' + priority;
+    li.innerHTML = `
+      <span>${title}</span>
+      <span class="badge ${priority}">${priority.charAt(0).toUpperCase() + priority.slice(1)}</span>
+    `;
+
+    taskList.appendChild(li);
+
+    titleInput.value = '';
+    descInput.value = '';
+  });
+</script>
 
 </body>
 </html>
